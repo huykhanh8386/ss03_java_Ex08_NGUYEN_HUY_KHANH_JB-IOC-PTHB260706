@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+public class Ex08Session03 {
+    static void main() {
+        Scanner sc =new Scanner(System.in);
+
+        System.out.printf("Nhập số chuyến bay cần thống kê: ");
+        int n =Integer.parseInt(sc.nextLine());
+
+        double totalFlightHours = 0;
+        int validFlight = 0;
+        for(int i=0; i < n; i++){
+            System.out.printf("Nhập giờ bay chuyến số" + i +":");
+            double flightHour = Double.parseDouble(sc.nextLine());
+            if (flightHour <= 0){
+                if(flightHour == 0){
+                    System.out.printf("->Cảnh báo: Chuyến bay số"+i+"bị hủy(0 giờ) -> Bỏ qua thông kê");
+                }else {
+                    System.out.printf("->Cảnh báo: Chuyến bay số" + i + "Bị lỗi dữ liệu -> bỏ qua thống kê");
+                }
+                continue;
+            }
+            totalFlightHours += flightHour;
+            validFlight++;
+        }
+        double avgFight = 0;
+        if(validFlight > 0){
+            avgFight = totalFlightHours / validFlight;
+        }
+        System.out.printf("""
+                +-------------------------------------------------------+
+                |             BÁO CÁO THỐNG KÊ HOẠT ĐỘNG BAY            |
+                +-------------------------------------------------------+
+                | Tổng chuyến bay thống kê:    5 chuyến                 |
+                | Số chuyến bay thành công:    3 chuyến                 |
+                | Tổng giờ bay tích lũy:       7.00 giờ                 |
+                | Thời gian bay bình quân:     2.33 giờ/chuyến          |
+                +-------------------------------------------------------+
+                """,
+                n,
+                validFlight,
+                totalFlightHours,
+                avgFight);
+    }
+}
